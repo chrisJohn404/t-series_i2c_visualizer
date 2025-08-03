@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Display Image</title>
+		<title>Our Funky HTML Page</title>
+		<meta name="description" content="Our first page">
+		<meta name="keywords" content="html tutorial template">
+		<style></style>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	</head>
+	<body>
+		<style>
+		@media print {
+		#unprintable-content {
+			display:none;
+		}
+		#print-warning {
+			display:inline;
+		}
+		}
+		@media screen {
+		#unprintable-content {
+			display:inline;
+		}
+		#print-warning {
+			display:none;
+		}
+		}
+		</style>
+
+		<div id="print-warning">
+		<h2>Unprintable Content</h2>
+		<p>This page contains material that is only viewable online.</p>
+		</div>
+
+		<!-- <script>
+		// Register a "on document ready" function callback.
+		$(document).ready(function() {
+		// Search page for the shopping cart icon.
+		var cartIcon = jQuery('.region-header-top #block-system-user-menu .leaf.cart');
+
+		try {
+			// See if the shopping cart icon exists
+			if(cartIcon.length >= 1) {
+			// if it exists then we are not a printer.
+			} else {
+			// if it doesn't exist then we are a printer.
+			jQuery('#unprintable-content').hide()
+			jQuery('#print-warning').show()
+			}
+		} catch(err) {
+			// we must be a printer
+			jQuery('#unprintable-content').hide()
+			jQuery('#print-warning').show()
+		}
+		});
+
+		</script> -->
+
+		<style>
+		/* Table Styling Fixes */
+		table { border:none; width: inherit; }
+		table, td { border:none }
+		table td, table th { padding:0px; }
+		tbody { border-top:none; }
+		/*.imgSelector {display:none;position:absolute;visibility:hidden;}*/
+
+		/* Overall Page Div for I2C Timing Diagrams */
+		.i2c {position:relative;width:100%;}
+		/* Overall Graph Box (SliderDiv)*/
+		.timingDiagramGraphs {
+			position:relative;
+			top:0px;
+			left:0px;
+			height:140px;
+			width:100%;
+		}
+		/* Bank of Images */
+		.imgSelector {display:none;position:none;visibility:hidden;}
+		/* Secondary Overall Graph Box (SliderEl)*/
+		.timingDiagramGraphBox {
+			height: 100%;
+		}
+		/* Element that slides (Slider)*/
+		.timingDiagramGraphSlider {
+			margin: 0px;
+			padding: 0px;
+			height: 100%;
+			width: 100%;
+			overflow-x: auto;
+		}
+		.timingDiagramGraphSliderBox {
+			position: relative;
+			height: 100%;
+			width: 1349px;/* Value Must Be Changed When Updating Graph!!! */
+			padding-right: 10px;
+		}
+		/* First Individual Graph Div */
+		.individualGraph {position:relative;}
+		#I2CGraph {left:0px;}
+		#SDAGraph {left:0px;}
+		#SCLGraph {left:0px;}
+
+		/* Second Individual Graph Div */
+		.individualGraphBody {}
+		#I2COperation {}
+		#SDAChannel {}
+		#SCLChannel {}
+		.timingDiagram {}
+		/* UL Element */
+		.timingDiagramGraphImage {
+			margin: 0px;
+			padding: 0px;
+			height:27px;/*height 80 when imgHeight:70*/
+			list-style-type:none;
+		}
+		/* LI Element */
+		.graphCells {float:left;}
+		.graphLabel {padding:0px;}
+		.graphLabelTitle    {width: 120px;  height: 9px;    font-size: 19px;    padding-top:5px;} /*font-size:27px&padding-top:15px; for height70*/
+		.bitImage {}
+		.smallCell          {width:2.5px;}
+		.mediumCell         {width:5px;}
+		.largeCell          {width:10px;}
+		.smallImage         {width:2.5px;       height:25px;}
+		.mediumImage        {width:5px;     height:25px;}
+		.largeImage         {width:10px;        height:25px;}
+		.smallImage img     {width:2.5px;       height:25px;}
+		.mediumImage img    {width:5px;     height:25px;}
+		.largeImage img     {width:10px;        height:25px;}
+
+		/*
+		.smallCell          {width:8px;}
+		.mediumCell         {width:16px;}
+		.largeCell          {width:32px;}
+		.smallImage         {width:8px;     height:70px;}
+		.mediumImage        {width:16px;        height:70px;}
+		.largeImage         {width:32px;        height:70px;}
+		.smallImage img     {width:8px;     height:70px;}
+		.mediumImage img    {width:16px;        height:70px;}
+		.largeImage img     {width:32px;        height:70px;}
+		.graphLabelTitle{width: 150px;height:35;font-size:27;}
+		.timingDiagramGraphs {height: 280px;}
+		.timingDiagramGraphImage{height:80;}
+		*/
+		/* Input Forum */
+		.timingDiagramVariables {
+			position:relative;
+			left:0px;
+			height:330px;
+			width:100%;
+		}
+		.inputForum p {margin:0px;padding:0px;}
+		.inputForum .shortWidth input {width:50px;}
+		</style>
+		<div id="unprintable-content">
+			<!--<div class="interactivei2cHeaderText">
+				<p>This JavaScript application is designed to help give an understanding of the LabJack T4 and LabJack T7's I2C functionality.  For more information about the T4 and T7's I2C functionality and register descriptions, see Section 13.3: I2C.  Each I2C register that affects the output is shown below.  The two registers that are omitted are I2C_GO and I2C_ACKS:</p>
+						<ul>
+				<li>I2C_GO: Executes the configured I2C request.</li>
+						<li>I2C_ACKS: Reads the received ACKs & NACKs packed into a binary array.</li>
+						</ul>
+				<p>Test out various I2C configuration settings and view the expected result.</p>
+			</div>-->
+			<div class="interactivei2cHeaderText">
+				<p><a href="https://en.wikipedia.org/wiki/I%C2%B2C">I²C or I2C</a> is a commonly used master-slave based digital communication protocol used by electronic devices.</p>
+				<p>LabJack T-Series devices are primarily USB and Ethernet data acquisition (DAQ) and control devices.  They are designed to be connected to a computer directly with USB or to a local area network (LAN) using their ethernet connection and then controlled by a PC. LabJack's DAQ devices can typically be purchased as OEM (embeddable, without a case or screw terminals) devices.  <a href="https://labjack.com/collections/daq-devices">LabJack DAQ Devices</a> page.</p>
+				<p>This is a web application that I made in about 2018.  It is made to prvide a visual to what LabJack T-Series devices output when using their I2C functionality.  This web application has typically been able to be found in the LabJack T-Series datasheet in the I2C section.</p>
+				
+				<p>Please note that this writeup does not apply directly to the  U-Series devies.</p>
+				<p>Additionally, please purchase a logic analyzer before embarking on working with I2C sensors.</p>
+				<p>That being said, test out various I2C configuration settings and view the expected result.</p>
+			</div>
+			<h1>T-Series I2C Visualizer</h1>
+			<div class="i2c">
+				<div class="timingDiagramGraphs">
+					<div class="imgSelector">
+						<ul class="imageList">
+							<!--Logic 0-->
+							<li id="0png" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_YQJxNUBRsrkvSmhPB/0.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="0Bpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_CMgfNvZhiR1oguJH5/0b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="0-1png" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_Q5RASz6d6r55KRluy/0-1.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							
+
+							<!--Logic 1-->
+							<li id="1png" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_kE5pujGv0jZ1IFNwu/1.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="1Bpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_tqNZaOTNItLXgJxgD/1b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="1-0png" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_mGk5sHoN1qm7cs96u/1-0.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							
+							
+							
+
+							<!--Logic Both-->
+							<li id="Bpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_CPeR8p4YDD1Ji8ctL/b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="B-Bpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_12yj66JUe9bVxkPLX/b-b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="B-Hpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_9agHPX2VNtXLRJX4v/b-h.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="B-Lpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_l5fW9DNgDGGxSewLz/b-l.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="B-Mpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_wJuuWbQqlZ4wjJwaG/b-m.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+
+
+							
+
+							<!--Logic High-->
+							<li id="Hpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_GGldchCx3W1chPStN/h.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="H-Lpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_ShPn8gebczVFvjkVq/h-l.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="H-Bpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_LQPFFxMhdmt5EDddh/h-b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							
+							<!--I2C Function Blocks-->
+							<li id="i2cStartpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_YfdZaWvDKSCtJlPFO/i2cstart.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cStoppng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_oihYMLTWnn8s8dR5I/i2cstop.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cAckpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_ooDjujU9lyT0kKSyT/i2cack.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cNackpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_dE9ihMsOQwTNhNazM/i2cnack.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cWritepng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_sddjJnnCVDlj5Jwww/i2cwrite.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cReadpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_szDmT2t48dbX3dThx/i2cread.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cClkStretchpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_PkrTWapqT56M0B6pE/i2cclkstretch.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cResetEpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_Y7GRg5J8w9A6hB3yU/i2cresete.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="i2cResetTpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_34D4DeFRLlY0D7OQp/i2cresett.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+
+							<!--Logic Low-->
+							<li id="Lpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_FPwOIUrfLwa6DFeeb/l.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="L-Hpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_qzQV6PHIiEarI3yMb/l-h.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="L-Bpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_ex7Pb6cuopF3yW24n/l-b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							
+
+							<!--Logic Mid-->
+							<li id="Mpng" class="graphCells largeCell">
+								<div class="largeImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_fGwUiLJrFxDeKu6um/m.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="M-Bpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_OM1dJooUxcmf5rXjy/m-b.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+
+							<!--Short's-->
+							<li id="shortBpng" class="graphCells smallCell">
+								<div class="smallImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_tF1JyNrbL5wsTQsXp/shortb.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="shortHpng" class="graphCells smallCell">
+								<div class="smallImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_sWkBwubANj4T8234L/shorth.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="shortLpng" class="graphCells smallCell">
+								<div class="smallImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_0b5B9vCyX4rDJnJRB/shortl.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="shortMpng" class="graphCells smallCell">
+								<div class="smallImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_YXdi9JvoswCzd73wd/shortm.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+
+							<!--Start's-->
+							<li id="startBpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_gC4F0c67HNwUa4tFv/startb.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="startHpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_bEm35qgTxACxFSef6/starth.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="startLpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_ueddZI6tnZcgUDgmB/startl.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+							<li id="startMpng" class="graphCells mediumCell">
+								<div class="mediumImage"><img class="bitImage" src="https://cdn.docsie.io/workspace_u4AEu22YJT50zKF8J/doc_y40BsFy3xfhoq6DFQ/file_nNAmwCgo1WXUGB8k2/startm.png" alt"LabJack LJM I2C Simulation Bit"/></div>
+							</li>
+						</ul>
+					</div>
+					<div id="" class="timingDiagramGraphBox">
+						<div class="timingDiagramGraphSlider">
+							<div class="timingDiagramGraphSliderBox">
+								<div id="I2CGraph" class="individualGraph">
+									<div class="individualGraphBody">
+										<div id="I2COperation" class="timingDiagram">
+											<ul class="timingDiagramGraphImage">
+												<li class="graphCells graphLabel">
+													<div class="graphLabelTitle">I2C Op: </div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div id="SDAGraph" class="individualGraph">
+									<div class="individualGraphBody">
+										<div id="SDAChannel" class="timingDiagram">
+											<ul class="timingDiagramGraphImage">
+												<li class="graphCells graphLabel">
+													<div class="graphLabelTitle">SDA/FIO0: </div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div id="SCLGraph" class="individualGraph">
+									<div class="individualGraphBody">
+										<div id="SCLChannel" class="timingDiagram">
+											<ul class="timingDiagramGraphImage">
+												<li class="graphCells graphLabel">
+													<div class="graphLabelTitle">SCL/FIO0: </div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="timingDiagramVariables">
+					<div class="introText">
+						<br>
+						<h2>Enter I2C Configuration Settings Below</h2>
+					</div>
+					<div class="inputForum">
+						<table>
+							<tr></tr>
+							<tr>
+								<td><p>I2C_SDA_DIONUM: </p></td>
+								<td class="shortWidth"><input id="i2cSDADioNumInputBox" type="text" value="1"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_SCL_DIONUM: </p></td>
+								<td class="shortWidth"><input id="i2cSCLDioNumInputBox" type="text" value="0"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_SPEED_THROTTLE: </p></td>
+								<td class="shortWidth"><input id="i2cSpeedInputBox" type="text" value="0"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_OPTIONS: </p></td>
+								<td>
+									<table>
+										<tr>
+											<td><p>Enable Reset-On-Start: </p></td>
+											<td><input id="i2cOptionsEnableResetOnStartCheckBox" type="checkbox" value="0"></td>
+										</tr>
+										<tr>
+											<td><p>Enable No-Stop on Restart: </p></td>
+											<td><input id="i2cOptionsEnableNoStopOnRestartCheckBox" type="checkbox" value="0"></td>
+										</tr>
+										<tr>
+											<td><p>Disable Clock Stretching: </p></td>
+											<td><input id="i2cOptionsEnableClockStretchingCheckBox" type="checkbox" value="0"></td>
+										</tr>
+										<tr>
+											<td><p>Result: </p></td>
+											<td class="shortWidth">
+												<input id="i2cOptionsValueBox" type="text" value="0" disabled>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2"><p>--Input below in hexadecimal--</p></td>
+							</tr>
+							<tr>
+								<td><p>I2C_SLAVE_ADDRESS: </p></td>
+								<td class="shortWidth"><input id="i2cSlaveAddress" type="text" value="0"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_NUM_BYTES_TX: </p></td>
+								<td class="shortWidth"><input id="i2cNumBytesTX" type="text" value="1"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_NUM_BYTES_RX: </p></td>
+								<td class="shortWidth"><input id="i2cNumBytesRX" type="text" value="1"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_DATA_TX: </p></td>
+								<td class="shortWidth" id="i2cWriteDataCell"><input type="text" value="0"></td>
+							</tr>
+							<tr>
+								<td><p>I2C_DATA_RX: </p></td>
+								<td class="shortWidth" id="i2cReadDataCell"><input type="text" value="0"></td>
+							</tr>
+						</table>
+					</div>
+				</div>
+			</div>
+			<br>
+			<br>
+			<br>
+			<br>
+			<div class="imageTableOfContents">
+							<h2>Key:</h2>
+							<ul>
+								<li><strong>A:</strong> Indicates an I2C-Ack bit writing a byte of data</li>
+								<li><strong>C:</strong> Indicates an I2C-Clock stretch occurring to slow down transmission</li>
+								<li><strong>N:</strong> Indicates an I2C-Nack bit writing a byte of data</li>
+								<li><strong>P:</strong> Indicates an I2C-Stop Condition</li>
+								<li><strong>R:</strong> Indicates an I2C-Read bit appearing after the slave address is sent</li>
+								<li><strong>RESET:</strong> Indicates an I2C-Reset Condition</li>
+								<li><strong>S:</strong> Indicates an I2C-Start Condition</li>
+
+								<li><strong>W:</strong> Indicates an I2C-Write bit appearing after the slave address is sent</li>
+							</ul>
+			</div>
+		</div> <!-- unprintable-content -->
+		<p><br><br><br><br></p>
+		<h2>T-Series I2C Workflow</h2>
+		<p>The typical work flow for communicating with I2C devices is:</p>
+		<ol>
+			<li>Configure the device using the various configuration registers.</li>
+			<li>If a I2C write is being performed, write data to the I2C_DATA_TX register.</li>
+			<li>Write a "1" to the I2C_GO register.</li>
+			<li>If necessary, read the I2C_NUM_BYTES_RX register to determine how many bytes of data to read from the I2C_DATA_RX register.</li>
+		</ol>
+		<h2>Additional Information</h2>
+		<ul>
+			<li>For more information look at the LabJack T-Series <a href="https://support.labjack.com/docs/13-3-i2c-t-series-datasheet">I2C Datasheet</a> webpage</li>
+			<li>The <a href="https://support.labjack.com/docs/i2c-resources">I2C App-Note</a> is another good resource.</li>
+		</ul>
+		<h2>Information from support.labjack.com:</h2>
+		<ul>
+			<li>The <a href="https://support.labjack.com/docs/3-0-communication-t-series-datasheet">Communications section of the T-Series datasheet</a> describes how you can control and communicate with a T-Series device.</li>
+			<li>The <a href="https://support.labjack.com/docs/13-3-i2c-t-series-datasheet">I2C section of the T-Series datasheet</a> describes all of the device configurations necessary to perform an I2C transaction.</li>
+			<li>LabJack offers several pre-made <a href="https://support.labjack.com/docs/i2c-sensor-examples">Lua Script I2C Examples</a>.</li>
+			<li>Most <a href="https://support.labjack.com/docs/ljm-example-code-t-series-devices-only">LJM Software Example Packages</a> include one or more I2C example, typically using the LJTick-DAC.</li>
+		</ul>
+		<h2>Troubleshooting:</h2>
+		<h3>Q: Why are no I2C ACK bits being received?</h3>
+		<ul>
+			<li>Double check to make sure pull-up resistors are installed.&nbsp; A&nbsp;general rule for selecting the correct size pull-up resistors is to start with 4.7k and adjust down to 1k as necessary.&nbsp; If necessary, an oscilloscope should be used to ensure proper digital signals are present on the SDA and SCL lines.</li>
+			<li>Double check to make sure the correct I/O lines are being used.&nbsp; It is preferred to do I2C communication on EIO/CIO/MIO lines instead of the FIO lines due to the larger series&nbsp;resistance (ESD protection) implemented on the FIO lines.</li>
+			<li>Use an oscilloscope to verify the SDA and SCL lines are square waves and not weird arch signals (see "I2C_SPEED_THROTTLE" or use EIO/CIO/MIO lines).</li>
+			<li>Use a logic analyzer (some oscilloscopes have this functionality) to verify the correct slave address is being used.&nbsp; See this&nbsp;<a href="https://web.archive.org/web/20200919182926/https://www.eevblog.com/forum/testgear/budget-logic-analyzer-which-one-do-you-recommend/">EEVblog post on budget-friendly options</a>.&nbsp; It is common to not take into account 7-bit vs 8-bit slave addresses or properly understand how LabJack&nbsp;handles the defined slave address and the read/write bits defined by the I2C protocol to perform read and write requests.</li>
+			<li>Make sure your sensor is being properly powered.&nbsp; The VS lines of LJ devices are ~5V and the I/O lines are 3.3V.&nbsp; Sometimes this is a problem.&nbsp; Consider buying a LJTick-LVDigitalIO or powering the sensor with an I/O line or DAC channel.</li>
+		</ul>
+		<h3>Q: I've tried everything, still no I2C Ack Bits...</h3>
+		<ul>
+			<li>Try slowing down the I2C bus using the "I2C_SPEED_THROTTLE" register/option.&nbsp;&nbsp;&nbsp;Reasons:
+			<ul>
+				<li>Not all I2C sensors can communicate at the full speed of the LabJack.&nbsp; Check the I2C sensor datasheet.&nbsp;&nbsp;</li>
+				<li>The digital signals could be getting corrupted due to the series resistors of the I/O lines on the LabJack.</li>
+			</ul>
+			</li>
+			<li>Consider finding a way to verify that your sensor is still functioning correctly using an Arduino and that it isn't broken.</li>
+		</ul>
+		<h3>Q: Why is my device not being found by the I2C.search function?</h3>
+		<ul>
+			<li>See information on I2C ACK bits above.</li>
+		</ul>
+		<h3>Q: What are I2C Read and Write functions or procedures?</h3>
+		<ul>
+			<li>There are a few really good resources for learning about the general flow of I2C communication.
+			<ul>
+				<li>TI's <a href="https://web.archive.org/web/20200919182926/http://www.ti.com/lit/an/slva704/slva704.pdf" rel="nofollow">Understanding the I2C Bus</a>&nbsp;by Jonathan Valdez and Jared Becker is a high quality resource</li>
+				<li><a href="https://web.archive.org/web/20200919182926/https://www.nxp.com/docs/en/user-guide/UM10204.pdf">I2C-bus specification</a>&nbsp;by&nbsp;NXP</li>
+				<li><a href="https://web.archive.org/web/20200919182926/https://robot-electronics.co.uk/i2c-tutorial" rel="nofollow">Using the I2C Bus</a>&nbsp;by&nbsp;Robot Electronics</li>
+				<li><a href="https://web.archive.org/web/20200919182926/https://i2c.info/i2c-bus-specification" rel="nofollow">I2C Bus Specification</a>&nbsp;by&nbsp;i2c.info</li>
+			</ul>
+			</li>
+		</ul>
+		<h3>Q: Why am I getting a I2C_BUS_BUSY (LJM Error code 2720) error?</h3>
+		<ul>
+			<li>See information on I2C ACK Bits above. Try different pull-up resistor sizes.</li>
+		</ul>
+	</body>
+	<script src="./page.js"></script>
+</html>
+<!-- Author(s): Chris Johnson (chrisjohn404) September 2020 GPLv2-->
